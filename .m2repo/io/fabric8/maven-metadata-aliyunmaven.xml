@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<metadata>
+  <plugins>
+    <plugin>
+      <prefix>bom-generator</prefix>
+      <artifactId>bom-generator-plugin</artifactId>
+      <name>Fabric8 :: BOM Generator Plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>bom-manipulator</prefix>
+      <artifactId>bom-manipulator-plugin</artifactId>
+      <name>Fabric8 :: BOM Manipulator Plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>crd-generator</prefix>
+      <artifactId>crd-generator-maven-plugin</artifactId>
+      <name>Fabric8 :: CRD generator :: Maven Plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>docker</prefix>
+      <artifactId>docker-maven-plugin</artifactId>
+      <name>docker-maven-plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>fabric-cxf-plugins</prefix>
+      <artifactId>fabric-cxf-plugins</artifactId>
+      <name>fabric-cxf-plugins</name>
+    </plugin>
+    <plugin>
+      <prefix>fabric8</prefix>
+      <artifactId>fabric8-maven-plugin</artifactId>
+      <name>fabric8-maven-plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>fabric8-cxf-plugins</prefix>
+      <artifactId>fabric8-cxf-plugins</artifactId>
+      <name>fabric8-cxf-plugins</name>
+    </plugin>
+    <plugin>
+      <prefix>hawt-app</prefix>
+      <artifactId>hawt-app-maven-plugin</artifactId>
+      <name>hawt-app-maven-plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>java-generator</prefix>
+      <artifactId>java-generator-maven-plugin</artifactId>
+      <name>Fabric8 :: Java generator :: Maven Plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>openapi-model-generator</prefix>
+      <artifactId>openapi-model-generator-maven-plugin</artifactId>
+      <name>Fabric8 :: OpenAPI Generator Maven Plugin</name>
+    </plugin>
+    <plugin>
+      <prefix>vertx</prefix>
+      <artifactId>vertx-maven-plugin</artifactId>
+      <name>vertx-maven-plugin</name>
+    </plugin>
+  </plugins>
+</metadata>

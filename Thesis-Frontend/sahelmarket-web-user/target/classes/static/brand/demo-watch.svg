@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f7e7aa"/><stop offset="1" stop-color="#d5b01a"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)" rx="40"/>
+<circle cx="650" cy="120" r="70" fill="rgba(255,255,255,.18)"/>
+<text x="60" y="120" font-family="Arial" font-size="44" font-weight="700" fill="#111">SAHEL MARKET</text>
+<text x="60" y="180" font-family="Arial" font-size="28" fill="#222">Smart Watch</text>
+<rect x="60" y="250" width="260" height="200" rx="32" fill="rgba(255,255,255,.55)"/>
+<text x="90" y="360" font-family="Arial" font-size="72">⌚</text>
+<text x="60" y="530" font-family="Arial" font-size="22" fill="#222">Premium ecommerce demo visual</text>
+</svg>

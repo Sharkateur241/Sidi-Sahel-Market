@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/home}">
+        <img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo">
+        <span class="brand-wordmark">SAHEL MARKET</span>
+    </a>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}">Cart</a>
+        <a th:href="@{/orders}">Orders</a>
+        <a th:href="@{/profile}">Profile</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="catalog-header card">
+        <div>
+            <p class="eyebrow">Catalog</p>
+            <h1>Explore products</h1>
+            <p class="muted">Live products from the backend.</p>
+        </div>
+
+        <form class="search-form" method="get" th:action="@{/products}">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search products...">
+            <button class="btn" type="submit">Search</button>
+        </form>
+    </section>
+
+    <div class="grid products-grid" th:if="${products != null and !#lists.isEmpty(products)}">
+        <article class="card product-card pro-card"
+                 th:each="product : ${products}"
+                 th:if="${product['name'] != null and product['price'] != null}">
+
+            <a th:href="@{'/product/' + ${product['id']}}">
+                <img class="product-image"
+                     th:if="${product['pic'] != null and !#strings.isEmpty(product['pic'])}"
+                     th:src="${product['pic']}"
+                     th:alt="${product['name']}">
+
+                <img class="product-image"
+                     th:unless="${product['pic'] != null and !#strings.isEmpty(product['pic'])}"
+                     th:src="@{/brand/product-placeholder.svg}"
+                     alt="No image">
+            </a>
+
+            <div class="product-body">
+                <h3 th:text="${product['name']}">Product</h3>
+
+                <p class="muted clamp"
+                   th:text="${product['subTitle'] != null and !#strings.isEmpty(product['subTitle']) ? product['subTitle'] : 'No description available'}">
+                    Description
+                </p>
+
+                <div class="meta-line">
+                    <span class="badge">In stock</span>
+                    <span class="muted"
+                          th:text="${product['stock'] != null ? product['stock'] + ' pcs' : '0 pcs'}">
+                        0 pcs
+                    </span>
+                </div>
+
+                <div class="price-row">
+                    <span class="price"
+                          th:text="${product['displayPrice'] != null and !#strings.isEmpty(product['displayPrice']) ? product['displayPrice'] : '$' + product['price']}">
+                        $0.00
+                    </span>
+
+                    <a class="btn small" th:href="@{'/product/' + ${product['id']}}">Details</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="card" th:if="${products == null or #lists.isEmpty(products)}">
+        <p>No products available.</p>
+    </div>
+</main>
+</body>
+</html>

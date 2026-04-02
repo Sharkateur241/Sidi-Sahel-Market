@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">SAHEL MARKET</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/home}"><img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo"><span class="brand-wordmark">SAHEL MARKET</span></a>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}">Cart</a>
+        <a th:href="@{/orders}">Orders</a>
+        <a th:href="@{/profile}">Profile</a>
+    </nav>
+    <div class="auth-box">
+        <span class="muted" th:if="${loggedInUser != null and !#maps.isEmpty(loggedInUser)}" th:text="${loggedInUser.nickname ?: loggedInUser.username}">User</span>
+        <a th:if="${loggedInUser == null or #maps.isEmpty(loggedInUser)}" th:href="@{/login}" class="btn small">Sign in</a>
+        <form th:if="${loggedInUser != null and !#maps.isEmpty(loggedInUser)}" th:action="@{/logout}" method="post">
+            <button class="btn small ghost" type="submit">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="container">
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+    <section class="hero hero-pro">
+        <div class="hero-copy card dark-card">
+            <p class="eyebrow"> ecommerce storefront</p>
+            <h1>Shop premium products with NINA.</h1>
+            <p class="muted-light"> Backend on port 8085, displays live products when available, and falls back gracefully to demo products so your presentation never breaks.</p>
+            <div class="hero-actions">
+                <a class="btn" th:href="@{/products}">Shop now</a>
+                <a class="btn ghost light" th:href="@{/login}">Customer login</a>
+            </div>
+            <div class="hero-metrics">
+                <div><strong>USD pricing</strong><span>Clean ecommerce display</span></div>
+                <div><strong>Backend ready</strong><span>Portal integration</span></div>
+                <div><strong>Product images</strong><span>Live or fallback visuals</span></div>
+            </div>
+        </div>
+        <div class="card promo-panel">
+            <span class="pill">Fast delivery</span>
+            <h3>SAHEL MARKET highlights</h3>
+            <ul class="feature-list">
+                <li>Professional home page with product sections</li>
+                <li>Real backend communication with graceful fallback</li>
+                <li>USD prices and stronger product presentation</li>
+                <li>Ready for thesis demo or client presentation</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Featured collection</p>
+                <h2>Recommended for customers</h2>
+            </div>
+            <a th:href="@{/products}">View catalog</a>
+        </div>
+        <div class="grid products-grid">
+            <article class="card product-card pro-card" th:each="product : ${featuredProducts}">
+                <a th:href="@{'/product/' + ${product.id}}"><img class="product-image" th:src="${product.primaryImage}" th:alt="${product.name}"></a>
+                <div class="product-body">
+                    <h3 th:text="${product.name}">Product</h3>
+                    <p class="muted clamp" th:text="${product.subTitle ?: product.description}">Description</p>
+                    <div class="price-row">
+                        <span class="price" th:text="${product.displayPrice}">$0.00</span>
+                        <a class="btn small" th:href="@{'/product/' + ${product.id}}">View</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section split-section">
+        <div>
+            <div class="section-header compact">
+                <div>
+                    <p class="eyebrow">Just arrived</p>
+                    <h2>New arrivals</h2>
+                </div>
+            </div>
+            <div class="grid products-grid mini-grid">
+                <article class="card product-card pro-card" th:each="product : ${newProducts}">
+                    <img class="product-image" th:src="${product.primaryImage}" th:alt="${product.name}">
+                    <div class="product-body">
+                        <h3 th:text="${product.name}">Product</h3>
+                        <p class="price" th:text="${product.displayPrice}">$0.00</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <div>
+            <div class="section-header compact">
+                <div>
+                    <p class="eyebrow">Best sellers</p>
+                    <h2>Hot products</h2>
+                </div>
+            </div>
+            <div class="grid products-grid mini-grid">
+                <article class="card product-card pro-card" th:each="product : ${hotProducts}">
+                    <img class="product-image" th:src="${product.primaryImage}" th:alt="${product.name}">
+                    <div class="product-body">
+                        <h3 th:text="${product.name}">Product</h3>
+                        <p class="price" th:text="${product.displayPrice}">$0.00</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

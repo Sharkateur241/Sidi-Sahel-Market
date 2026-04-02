@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Cart</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/home}"><img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo"><span class="brand-wordmark">SAHEL MARKET</span></a>
+    <nav>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/orders}">Orders</a>
+    </nav>
+</header>
+<main class="container">
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+    <section class="section-header">
+        <div>
+            <p class="eyebrow">Shopping cart</p>
+            <h1>Your cart</h1>
+        </div>
+    </section>
+    <div class="stack" th:if="${#lists.isEmpty(cartItems)}">
+        <div class="card">Your cart is empty.</div>
+    </div>
+    <div class="stack" th:if="${!#lists.isEmpty(cartItems)}">
+        <article class="card cart-row pro-row" th:each="item : ${cartItems}">
+            <div class="cart-product">
+                <img class="mini-thumb" th:src="${item.primaryImage}" th:alt="${item.productName}">
+                <div>
+                    <h3 th:text="${item.productName ?: item.productTitle ?: 'Cart item'}">Item</h3>
+                    <p class="muted">SKU: <span th:text="${item.productSkuCode ?: '-'}">-</span></p>
+                    <p class="muted">Quantity: <span th:text="${item.quantity}">1</span></p>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <div>
+                    <div class="price" th:text="${item.displayPrice}">$0.00</div>
+                    <div class="muted" th:text="${item.displayLineTotal}">$0.00</div>
+                </div>
+                <form th:action="@{/cart/delete}" method="post">
+                    <input type="hidden" name="ids" th:value="${item.id}">
+                    <button class="btn small ghost" type="submit">Remove</button>
+                </form>
+            </div>
+        </article>
+        <div class="card total-box">
+            <strong>Total</strong>
+            <span class="price" th:text="${cartTotal}">$0.00</span>
+        </div>
+    </div>
+</main>
+</body>
+</html>

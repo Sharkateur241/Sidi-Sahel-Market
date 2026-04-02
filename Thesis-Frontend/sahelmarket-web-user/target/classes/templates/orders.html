@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Orders</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/home}"><img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo"><span class="brand-wordmark">SAHEL MARKET</span></a>
+    <nav>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}">Cart</a>
+        <a th:href="@{/profile}">Profile</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="section-header">
+        <div>
+            <p class="eyebrow">Order history</p>
+            <h1>Your orders</h1>
+        </div>
+    </section>
+    <div class="stack" th:if="${#lists.isEmpty(orders)}">
+        <div class="card">No orders available yet.</div>
+    </div>
+    <div class="stack" th:if="${!#lists.isEmpty(orders)}">
+        <article class="card order-row pro-row" th:each="order : ${orders}">
+            <div>
+                <h3>Order #<span th:text="${order.id}">0</span></h3>
+                <p class="muted">Status: <span th:text="${order.displayStatus}">Pending</span></p>
+                <p class="muted">Created: <span th:text="${order.createTime ?: '-'}">-</span></p>
+            </div>
+            <div class="price" th:text="${order.displayAmount}">$0.00</div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

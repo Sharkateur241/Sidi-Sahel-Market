@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" role="img" aria-labelledby="title desc">
+  <title id="title">SAHEL MARKET logo</title>
+  <desc id="desc">Premium yellow and black SAHEL MARKET mark</desc>
+  <defs>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#121212"/>
+      <stop offset="1" stop-color="#1f1f1f"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="860" height="240" rx="28" fill="#f4c21c"/>
+  <g fill="#111111">
+    <path d="M125 132c22-45 19-77 42-90 15-9 33-7 46 5 16 14 24 37 24 68 0 42-15 73-47 83-30 9-52-13-65-46z"/>
+    <path d="M181 56c-7-14-21-27-34-34 28 6 52 21 64 40z"/>
+    <path d="M203 56c-4-16-15-31-27-41 25 12 42 31 49 51z"/>
+    <path d="M96 124h70v10H86zM76 141h78v8H64zM89 156h63v8H78z"/>
+  </g>
+  <text x="260" y="121" fill="#111111" font-family="Segoe UI, Arial, sans-serif" font-size="74" font-style="italic" font-weight="800">SAHEL MARKET</text>
+  <rect x="248" y="136" width="548" height="56" rx="26" fill="url(#stripe)"/>
+  <text x="304" y="175" fill="#f8f8f8" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-style="italic" font-weight="700">Express sans stress</text>
+</svg>

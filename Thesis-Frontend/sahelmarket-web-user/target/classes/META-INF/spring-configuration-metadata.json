@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "name": "sahelmarket.api",
+      "type": "com.example.mallwebuser.config.SahelMarketApiProperties",
+      "sourceType": "com.example.mallwebuser.config.SahelMarketApiProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "sahelmarket.api.base-url",
+      "type": "java.lang.String",
+      "sourceType": "com.example.mallwebuser.config.SahelMarketApiProperties",
+      "defaultValue": "http:\/\/localhost:8085"
+    },
+    {
+      "name": "sahelmarket.api.token-head",
+      "type": "java.lang.String",
+      "sourceType": "com.example.mallwebuser.config.SahelMarketApiProperties",
+      "defaultValue": "Bearer "
+    },
+    {
+      "name": "sahelmarket.api.token-header",
+      "type": "java.lang.String",
+      "sourceType": "com.example.mallwebuser.config.SahelMarketApiProperties",
+      "defaultValue": "Authorization"
+    }
+  ],
+  "hints": []
+}

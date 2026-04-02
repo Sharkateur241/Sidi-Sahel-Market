@@ -1,0 +1,25 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.7.5)
+
+2026-03-20 01:01:17.248  INFO 34104 --- [           main] c.m.s.p.SahelMarketPortalApplication     : Starting SahelMarketPortalApplication v1.0-SNAPSHOT using Java 1.8.0_482 on SIDI_OMAR with PID 34104 (C:\Users\sidio\OneDrive\Bureau\Thesis\Thesis-Backend\mall\sahelmarket-portal\target\sahelmarket-portal-1.0-SNAPSHOT.jar started by sidio in C:\Users\sidio\OneDrive\Bureau\Thesis)
+2026-03-20 01:01:17.265 DEBUG 34104 --- [           main] c.m.s.p.SahelMarketPortalApplication     : Running with Spring Boot v2.7.5, Spring v5.3.23
+2026-03-20 01:01:17.268  INFO 34104 --- [           main] c.m.s.p.SahelMarketPortalApplication     : The following 1 profile is active: "dev"
+2026-03-20 01:01:17.271 DEBUG 34104 --- [           main] o.s.boot.SpringApplication               : Loading source class com.macro.sahelmarket.portal.SahelMarketPortalApplication
+2026-03-20 01:01:17.639 DEBUG 34104 --- [           main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5e853265
+2026-03-20 01:01:27.149  INFO 34104 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-20 01:01:27.157  INFO 34104 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-03-20 01:01:27.212 DEBUG 34104 --- [           main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.macro.sahelmarket.portal'. Automatic @Repository and @Entity scanning is enabled.
+2026-03-20 01:01:28.525  INFO 34104 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1348 ms. Found 3 MongoDB repository interfaces.
+2026-03-20 01:01:28.662  INFO 34104 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-20 01:01:28.672  INFO 34104 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-03-20 01:01:28.756  INFO 34104 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.macro.sahelmarket.portal.repository.MemberBrandAttentionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-20 01:01:28.776  INFO 34104 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.macro.sahelmarket.portal.repository.MemberProductCollectionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-20 01:01:28.780  INFO 34104 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.macro.sahelmarket.portal.repository.MemberReadHistoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-20 01:01:28.788  INFO 34104 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 65 ms. Found 0 Redis repository interfaces.
+2026-03-20 01:01:35.028  INFO 34104 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'swaggerConfig' of type [com.macro.sahelmarket.portal.config.SwaggerConfig$$EnhancerBySpringCGLIB$$81c0788a] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)

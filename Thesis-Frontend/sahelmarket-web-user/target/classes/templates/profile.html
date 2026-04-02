@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/home}">
+        <img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo">
+        <span class="brand-wordmark">SAHEL MARKET</span>
+    </a>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}">Cart</a>
+        <a th:href="@{/orders}">Orders</a>
+        <a th:href="@{/profile}">Profile</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="card">
+        <p class="eyebrow">Customer Account</p>
+        <h1>My Profile</h1>
+        <p class="muted">Manage your account information and review your personal details.</p>
+    </section>
+
+    <section class="card" th:if="${userInfo != null}">
+        <div style="display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;">
+            <div>
+                <img
+                    th:src="${userInfo['icon'] != null and !#strings.isEmpty(userInfo['icon'])} ? ${userInfo['icon']} : @{/brand/sahelmarket-logo.svg}"
+                    alt="Profile"
+                    style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:1px solid #ddd;">
+            </div>
+
+            <div style="flex:1; min-width:260px;">
+                <h2 th:text="${userInfo['username'] != null} ? ${userInfo['username']} : 'Customer'">Customer</h2>
+
+                <p><strong>Nickname:</strong>
+                    <span th:text="${userInfo['nickname'] != null} ? ${userInfo['nickname']} : '-'">-</span>
+                </p>
+
+                <p><strong>Email:</strong>
+                    <span th:text="${userInfo['email'] != null} ? ${userInfo['email']} : '-'">-</span>
+                </p>
+
+                <p><strong>Phone:</strong>
+                    <span th:text="${userInfo['phone'] != null} ? ${userInfo['phone']} : '-'">-</span>
+                </p>
+
+                <p><strong>City:</strong>
+                    <span th:text="${userInfo['city'] != null} ? ${userInfo['city']} : '-'">-</span>
+                </p>
+
+                <p><strong>Job:</strong>
+                    <span th:text="${userInfo['job'] != null} ? ${userInfo['job']} : '-'">-</span>
+                </p>
+
+                <p><strong>Status:</strong>
+                    <span th:text="${userInfo['status'] != null and userInfo['status'] == 1} ? 'Active' : 'Inactive'">-</span>
+                </p>
+
+                <p><strong>Points:</strong>
+                    <span th:text="${userInfo['integration'] != null} ? ${userInfo['integration']} : '0'">0</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" th:if="${userInfo == null}">
+        <p>No profile information available.</p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 20 00:47:23 CST 2026
+maven-model-3.1.0.jar>central=
+maven-model-3.1.0.pom>central=
+maven-model-3.1.0.jar>aliyunmaven=
+maven-model-3.1.0.pom>aliyunmaven=

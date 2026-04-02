@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 20 04:24:15 CST 2026
+https\://repo1.maven.org/maven2/.error=
+https\://maven.aliyun.com/repository/public/.error=
+https\://repo1.maven.org/maven2/.lastUpdated=1773951855826
+https\://maven.aliyun.com/repository/public/.lastUpdated=1773951855598

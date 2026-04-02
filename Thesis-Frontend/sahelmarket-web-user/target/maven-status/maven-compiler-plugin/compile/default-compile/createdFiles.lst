@@ -1,0 +1,10 @@
+com\example\mallwebuser\config\SahelMarketApiProperties.class
+com\example\mallwebuser\service\SahelMarketPortalClient.class
+com\example\mallwebuser\service\SahelMarketPortalClient$2.class
+META-INF\spring-configuration-metadata.json
+com\example\mallwebuser\controller\WebController.class
+com\example\mallwebuser\util\SessionKeys.class
+com\example\mallwebuser\service\SahelMarketPortalClient$1.class
+com\example\mallwebuser\controller\TestController.class
+com\example\mallwebuser\config\AppConfig.class
+com\example\mallwebuser\SahelMarketWebUserApplication.class

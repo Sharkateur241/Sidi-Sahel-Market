@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 20 00:44:19 CST 2026
+@default-central2-https\://repo1.maven.org/maven2/.lastUpdated=1773936561537
+https\://repo.maven.apache.org/maven2/.lastUpdated=1773938659071
+https\://repo1.maven.org/maven2/.error=Could not transfer artifact org.springframework.boot\:spring-boot-starter-parent\:pom\:2.7.5 from/to central2 (https\://repo1.maven.org/maven2/)\: Permission denied\: connect
+https\://maven.aliyun.com/repository/public/.lastUpdated=1773938039877

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Login</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card card">
+    <div class="auth-brand">
+        <img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo">
+        <span class="tagline">Express sans stress</span>
+    </div>
+    <h1>Customer login</h1>
+    <p class="muted">Connect to the SAHEL MARKET portal backend and continue shopping with your own customer account.</p>
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+    <form th:action="@{/login}" method="post" class="stack">
+        <label>
+            Username
+            <input type="text" name="username" placeholder="Enter your username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </label>
+        <button class="btn" type="submit">Sign in</button>
+    </form>
+    <a th:href="@{/home}" class="back-link">Back to home</a>
+</main>
+</body>
+</html>

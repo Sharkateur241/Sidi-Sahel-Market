@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 20 00:49:42 CST 2026
+httpclient-4.5.13.jar>aliyunmaven=
+httpclient-4.5.13.jar>central=
+httpclient-4.5.13.pom>central=
+httpclient-4.5.13.pom>aliyunmaven=

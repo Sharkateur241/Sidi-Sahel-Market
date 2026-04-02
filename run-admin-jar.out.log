@@ -1,0 +1,19 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.7.5)
+
+2026-03-20 01:01:17.680  INFO 37852 --- [           main] c.m.s.SahelMarketAdminApplication        : Starting SahelMarketAdminApplication v1.0-SNAPSHOT using Java 1.8.0_482 on SIDI_OMAR with PID 37852 (C:\Users\sidio\OneDrive\Bureau\Thesis\Thesis-Backend\mall\sahelmarket-admin\target\sahelmarket-admin-1.0-SNAPSHOT.jar started by sidio in C:\Users\sidio\OneDrive\Bureau\Thesis)
+2026-03-20 01:01:17.724 DEBUG 37852 --- [           main] c.m.s.SahelMarketAdminApplication        : Running with Spring Boot v2.7.5, Spring v5.3.23
+2026-03-20 01:01:17.728  INFO 37852 --- [           main] c.m.s.SahelMarketAdminApplication        : The following 1 profile is active: "dev"
+2026-03-20 01:01:17.731 DEBUG 37852 --- [           main] o.s.boot.SpringApplication               : Loading source class com.macro.sahelmarket.SahelMarketAdminApplication
+2026-03-20 01:01:18.119 DEBUG 37852 --- [           main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@57855c9a
+2026-03-20 01:01:28.198  INFO 37852 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-20 01:01:28.212  INFO 37852 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-03-20 01:01:28.297 DEBUG 37852 --- [           main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.macro.sahelmarket'. Automatic @Repository and @Entity scanning is enabled.
+2026-03-20 01:01:28.480  INFO 37852 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 194 ms. Found 0 Redis repository interfaces.
+2026-03-20 01:01:36.653  INFO 37852 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'swaggerConfig' of type [com.macro.sahelmarket.config.SwaggerConfig$$EnhancerBySpringCGLIB$$1fc1f15d] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)

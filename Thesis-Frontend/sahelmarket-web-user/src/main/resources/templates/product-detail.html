@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/home}">
+        <img th:src="@{/brand/sahelmarket-logo.svg}" alt="SAHEL MARKET logo">
+        <span class="brand-wordmark">SAHEL MARKET</span>
+    </a>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}">Cart</a>
+        <a th:href="@{/orders}">Orders</a>
+        <a th:href="@{/profile}">Profile</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="card" th:if="${product != null}">
+        <div style="display:grid;grid-template-columns:minmax(320px,460px) 1fr;gap:32px;align-items:start;">
+
+            <div class="card" style="padding:18px;">
+                <img class="product-image"
+                     th:if="${product['pic'] != null and !#strings.isEmpty(product['pic'])}"
+                     th:src="${product['pic']}"
+                     th:alt="${product['name'] != null ? product['name'] : 'Product'}"
+                     style="width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:#fff;">
+
+                <img class="product-image"
+                     th:unless="${product['pic'] != null and !#strings.isEmpty(product['pic'])}"
+                     th:src="@{/brand/product-placeholder.svg}"
+                     alt="No image"
+                     style="width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:#fff;">
+            </div>
+
+            <div>
+                <p class="eyebrow">Product Detail</p>
+
+                <h1 th:text="${product['name'] != null ? product['name'] : 'Unnamed Product'}">Product Name</h1>
+
+                <p class="muted"
+                   th:text="${product['subTitle'] != null and !#strings.isEmpty(product['subTitle']) ? product['subTitle'] : (product['description'] != null ? product['description'] : 'No description available')}">
+                    Description
+                </p>
+
+                <div class="price-row" style="margin:20px 0;">
+                    <span class="price"
+                          th:text="${product['displayPrice'] != null and !#strings.isEmpty(product['displayPrice']) ? product['displayPrice'] : (product['price'] != null ? '$' + product['price'] : '$0.00')}">
+                        $0.00
+                    </span>
+                </div>
+
+                <div class="card" style="padding:18px;margin:20px 0;">
+                    <div style="display:grid;grid-template-columns:160px 1fr;row-gap:12px;column-gap:12px;">
+                        <strong>Brand</strong>
+                        <span th:text="${product['brandName'] != null ? product['brandName'] : '-'}">-</span>
+
+                        <strong>Category</strong>
+                        <span th:text="${product['productCategoryName'] != null ? product['productCategoryName'] : '-'}">-</span>
+
+                        <strong>Stock</strong>
+                        <span th:text="${product['stock'] != null ? product['stock'] : 0}">0</span>
+
+                        <strong>Product Code</strong>
+                        <span th:text="${product['productSn'] != null ? product['productSn'] : '-'}">-</span>
+                    </div>
+                </div>
+
+                <form method="post" th:action="@{/cart/add}" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                    <input type="hidden" name="productId" th:value="${product['id']}">
+                    <input type="number" name="quantity" min="1" value="1"
+                           style="width:90px;padding:12px;border:1px solid #d8c78f;border-radius:12px;">
+                    <button class="btn" type="submit">Add to Cart</button>
+                    <a class="btn small" th:href="@{/products}">Back to Products</a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" th:if="${product == null}">
+        <h2>Product not found</h2>
+        <p class="muted">The requested product could not be loaded.</p>
+        <a class="btn" th:href="@{/products}">Back to Products</a>
+    </section>
+</main>
+</body>
+</html>
